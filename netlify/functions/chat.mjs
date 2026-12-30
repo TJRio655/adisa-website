@@ -57,10 +57,20 @@ const DEFAULT_MODELS = {
   groq: 'llama-3.3-70b-versatile'
 };
 const CORS = {
-  'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'Content-Type',
   'Access-Control-Allow-Methods': 'POST, OPTIONS'
 };
+const ALLOWED_ORIGINS = [
+  /^https?:\/\/adisa-website\.pages\.dev$/i,
+  /^https?:\/\/[a-z0-9-]+\.adisa-website\.pages\.dev$/i,
+  /^https?:\/\/(www\.)?africadreamisa\.com$/i,
+  /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i
+];
+function isAllowedOrigin(req) {
+  const origin = req && req.headers && typeof req.headers.get === 'function' ? req.headers.get('Origin') : null;
+  if (!origin) return true;
+  return ALLOWED_ORIGINS.some((rx) => rx.test(origin));
+}
 /* ---------- Live web lookup (free sources: Google News, Bing News, ESPN RSS + Wikipedia) ---------- */
 const ONLINE_RX = /\b(latest|today|tonight|now|current|currently|recent|recently|update|updates|news|live|score|scores|result|results|standings|fixture|fixtures|schedule|transfer|transfers|breaking|online|yesterday|tomorrow|this (week|weekend|month|year)|next match|who won|final score|match today|league table|rankings?|2025|2026|2027)\b/i;
 const SPORTS_GENERIC_RX = /\b(sports? news|sport updates?|latest (in )?sports?|sports? headlines?|what'?s (new|happening) (in )?sports?|latest updates?)\b/i;
@@ -231,6 +241,7 @@ function pickModels(env, provider) {
 export default async function handler(req) {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
   if (req.method !== 'POST') return json({ error: 'method_not_allowed', reply: '' }, 405);
+  if (!isAllowedOrigin(req)) return json({ error: 'forbidden_origin', reply: 'ADISA AI is only available on the official ADISA website.' }, 403);
   const env = process.env;
   let body;
   try { body = await req.json(); } catch (err) { return json({ error: 'invalid_json', reply: '' }, 400); }

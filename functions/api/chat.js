@@ -70,10 +70,23 @@ const DEFAULT_MODELS = {
 };
 
 const CORS = {
-  'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'Content-Type',
   'Access-Control-Allow-Methods': 'POST, OPTIONS'
 };
+
+// Only pages served from the official ADISA site (production, previews, custom domain & local preview) may call ADISA AI.
+const ALLOWED_ORIGINS = [
+  /^https?:\/\/adisa-website\.pages\.dev$/i,
+  /^https?:\/\/[a-z0-9-]+\.adisa-website\.pages\.dev$/i,
+  /^https?:\/\/(www\.)?africadreamisa\.com$/i,
+  /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i
+];
+
+function isAllowedOrigin(request) {
+  const origin = request && request.headers && typeof request.headers.get === 'function' ? request.headers.get('Origin') : null;
+  if (!origin) return true; // same-origin navigations & server-side checks may omit Origin
+  return ALLOWED_ORIGINS.some((rx) => rx.test(origin));
+}
 
 /* ---------- Live web lookup (free sources: Google News, Bing News, ESPN RSS + Wikipedia) ---------- */
 const ONLINE_RX = /\b(latest|today|tonight|now|current|currently|recent|recently|update|updates|news|live|score|scores|result|results|standings|fixture|fixtures|schedule|transfer|transfers|breaking|online|yesterday|tomorrow|this (week|weekend|month|year)|next match|who won|final score|match today|league table|rankings?|2025|2026|2027)\b/i;
@@ -258,6 +271,9 @@ function pickModels(env, provider) {
 
 export async function onRequestPost(context) {
   const { request, env } = context;
+  if (!isAllowedOrigin(request)) {
+    return json({ error: 'forbidden_origin', reply: 'ADISA AI is only available on the official ADISA website.' }, 403);
+  }
   let body;
   try {
     body = await request.json();

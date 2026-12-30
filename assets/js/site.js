@@ -134,14 +134,15 @@
       else if (!e.shiftKey && doc.activeElement === last) { e.preventDefault(); first.focus(); }
     });
 
-    // Centre the active link in the horizontally scrolling mobile strip
-    const strip = $('.mobile-strip__inner');
-    const active = $('.m-link.is-active');
-    if (strip && active) {
+    // Bring the active link into view in every horizontally scrolling mobile nav
+    [$('.mobile-strip__inner'), $('.mobile-inline')].forEach(function (strip) {
+      if (!strip) return;
+      const active = $('.m-link.is-active', strip);
+      if (!active) return;
       const sr = strip.getBoundingClientRect();
       const ar = active.getBoundingClientRect();
-      strip.scrollLeft += (ar.left - sr.left) - 20;
-    }
+      if (sr.width > 0) strip.scrollLeft = Math.max(0, strip.scrollLeft + (ar.left - sr.left) - 16);
+    });
   });
 
   /* ------------------------------------------------------------------

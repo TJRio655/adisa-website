@@ -1,0 +1,9 @@
+/* ==========================================================================
+   ADISA - content protection helpers (deterrent layer, not DRM)
+   ========================================================================== */
+img, picture, canvas, video, svg {
+  -webkit-user-drag: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}

@@ -1,0 +1,325 @@
+/* ==========================================================================
+   ADISA - mobile refinement (phones, max-width 720px)
+   Compact Goshen-style phone header, denser 2- & 3-column card grids.
+   Desktop rules are untouched: everything below is scoped to phones.
+   ========================================================================== */
+
+/* Elements that only exist for the phone header */
+.mobile-inline { display: none; }
+.mobile-join { display: none; }
+
+@media (max-width: 720px) {
+  html { scroll-padding-top: 72px; }
+
+  /* ---------- 0. Slightly tighter rhythm on phones ---------- */
+  .section { padding: 44px 0; }
+  .section-head { margin-bottom: 24px; }
+  .section-head p { font-size: .88rem; line-height: 1.6; }
+  .page-hero { min-height: 300px; }
+  .page-hero__badges { gap: 5px; margin-top: 10px; }
+  .page-hero__badges span { padding: 4px 9px; font-size: .64rem; gap: 4px; }
+  .page-hero__badges .icon { width: 11px; height: 11px; }
+  .acc-head { font-size: .88rem; padding: 13px 14px; line-height: 1.35; }
+  .acc-body { padding: 0 14px 13px; font-size: .82rem; }
+
+  /* ---------- 1. Phone header (Goshen-style) ---------- */
+  .topbar {
+    display: block; background: #fff; color: #374151;
+    border-bottom: 1px solid #EEF0F4; font-size: 10px; position: relative; z-index: 1100;
+  }
+  .topbar__inner {
+    width: 100%; max-width: none; margin: 0; padding: 0 14px;
+    min-height: 34px; justify-content: flex-start; gap: 14px;
+    overflow-x: auto; white-space: nowrap; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .topbar__inner::-webkit-scrollbar { display: none; }
+  .topbar__left, .topbar__right { display: flex; align-items: center; gap: 14px; flex: none; }
+  .topbar a { font-size: 10px; font-weight: 700; color: #374151; gap: 5px; letter-spacing: .005em; }
+  .topbar a:hover { color: var(--orange); }
+  .topbar .icon { width: 11px; height: 11px; color: var(--orange); stroke-width: 2.4; }
+  .topbar__tag, .topbar__loc { display: none; }
+
+  .header-main {
+    width: calc(100% - 20px); min-height: 56px; gap: 6px; padding: 8px 0;
+  }
+  .brand { gap: 5px; }
+  .brand img { width: 34px; height: 34px; }
+  .brand__text strong { font-size: 1.12rem; letter-spacing: .015em; }
+  .brand__text small { display: none; }
+
+  .mobile-inline {
+    display: flex; align-items: center; align-self: stretch; gap: 13px;
+    flex: 1 1 0; min-width: 0; margin: 0 1px; padding: 0 5px;
+    overflow-x: auto; white-space: nowrap; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    border-left: 1px solid #EEF0F4; border-right: 1px solid #EEF0F4;
+  }
+  .mobile-inline::-webkit-scrollbar { display: none; }
+  .mobile-inline .m-link {
+    flex: none; padding: 0; border: 0; border-radius: 0; background: transparent;
+    font-family: var(--font-body); font-size: 10.5px; font-weight: 700; color: #4B5563;
+    line-height: 36px; letter-spacing: .005em; box-shadow: none;
+  }
+  .mobile-inline .m-link.is-active { color: var(--orange); background: transparent; box-shadow: none; }
+
+  .header-actions { gap: 5px; margin-left: 0; flex: none; }
+  .header-mail { display: none !important; }
+  .header-cta { display: none !important; }
+  .mobile-join {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 7px 10px; border-radius: 7px; background: var(--orange); color: #fff;
+    font-size: 10px; font-weight: 800; letter-spacing: .015em; line-height: 1;
+    white-space: nowrap; box-shadow: 0 4px 10px rgba(230, 49, 0, .24);
+  }
+  .menu-btn {
+    display: inline-flex; width: 31px; height: 36px; margin-left: 0; padding: 0 0 0 7px;
+    border: 0; border-left: 1px solid #E5E7EB; border-radius: 0; background: transparent; color: var(--ink);
+  }
+  .menu-btn .icon { width: 21px; height: 21px; stroke-width: 2.2; }
+  .site-header.is-scrolled { box-shadow: 0 6px 20px rgba(11, 18, 48, .1); }
+  .mobile-strip { display: none !important; }
+
+  /* ---------- 2. Home: bento showcase ---------- */
+  .bento-grid { grid-auto-rows: 156px; grid-template-rows: none; gap: 10px; }
+  .bento-card { border-radius: 16px; box-shadow: 0 6px 16px rgba(11, 18, 48, .08); }
+  .bento-card--feature { grid-column: span 2; grid-row: span 1; }
+  .bento-card__body { padding: 10px 11px; gap: 4px; }
+  .bento-card__tag { font-size: .47rem; padding: 3px 7px; letter-spacing: .07em; }
+  .bento-card__title { font-size: .88rem; line-height: 1.18; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .bento-card--feature .bento-card__title { font-size: 1.1rem; }
+  .bento-card__text { font-size: .63rem; line-height: 1.38; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .bento-card--feature .bento-card__text { font-size: .68rem; }
+  .bento-card__arrow { width: 26px; height: 26px; top: 8px; right: 8px; }
+  .bento-card__arrow .icon { width: 12px; height: 12px; }
+
+  /* ---------- 3. Home: vibe grid ---------- */
+  .vibe-grid { gap: 8px; }
+  .vibe-card, .vibe-card:nth-child(3) { height: 150px; border-radius: 14px; }
+  .vibe-card:nth-child(2), .vibe-card:nth-child(4) { height: 136px; margin-top: 16px; }
+  .vibe-card__chip { left: 7px; bottom: 7px; padding: 4px 8px; font-size: .58rem; gap: 5px; }
+  .vibe-card__chip::before { width: 5px; height: 5px; }
+
+  /* ---------- 4. Home: pathways marquee cards ---------- */
+  #pathway-marquees { gap: 12px; }
+  #pathway-marquees .marquee { padding: 4px 0 8px; }
+  .marquee__track > * { margin-right: 10px; }
+  .path-card { width: 172px; border-radius: 15px; }
+  .path-card__media { aspect-ratio: 16 / 9.6; }
+  .path-card__tag { top: 7px; left: 7px; padding: 3px 7px; font-size: .46rem; letter-spacing: .05em; }
+  .path-card__body { padding: 9px 10px 11px; }
+  .path-card__body h3 { font-size: .86rem; line-height: 1.2; margin-bottom: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .path-card__body p { font-size: .63rem; line-height: 1.4; margin-bottom: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .path-card__link { font-size: .62rem; gap: 4px; }
+  .path-card__link .icon { width: 11px; height: 11px; }
+
+  /* ---------- 5. Home: dayline & hubs ---------- */
+  .dayline__stage { height: 430px; border-radius: 18px; }
+  .dayline__tabs { gap: 6px; }
+  .dayline__tab { padding: 8px 9px 8px 11px; border-radius: 12px; }
+  .dayline__tab time { font-size: .8rem; }
+  .dayline__tab strong { font-size: .7rem; }
+  .hubs__grid { gap: 20px; }
+  .hubs__map { padding: 10px 8px 6px; border-radius: 18px; }
+  .cmr-map { max-height: 300px; }
+  .hubs__legend { font-size: .6rem; gap: 5px 11px; }
+  .hub-feature { border-radius: 18px; margin-bottom: 10px; }
+  .hub-feature__media { aspect-ratio: 16 / 7.6; }
+  .hub-feature__body { padding: 12px 13px 13px; }
+  .hub-feature__body h3 { font-size: 1.18rem; margin-bottom: 4px; }
+  .hub-feature__region { font-size: .55rem; margin-bottom: 5px; letter-spacing: .09em; }
+  .hub-feature__text { font-size: .74rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .hub-picker { gap: 7px; }
+  .hub-picker .hub { padding: 8px 7px; font-size: .7rem; border-radius: 11px; }
+  .hubs__cta { margin-top: 10px; gap: 8px; }
+  .hubs__cta .btn { padding: 9px 13px; font-size: .74rem; }
+
+  /* ---------- 6. Home: livestock, farm extras & GFGP cycle ---------- */
+  .livestock-grid { gap: 8px; }
+  .live-card { border-radius: 15px; transform: none !important; }
+  .live-card__media { aspect-ratio: 4 / 2.8; }
+  .live-card__tag { top: 6px; left: 6px; font-size: .45rem; padding: 2px 5px; letter-spacing: .06em; }
+  .live-card__no { top: 6px; right: 6px; font-size: .7rem; }
+  .live-card__body { padding: 8px 8px 10px; }
+  .live-card__body h4 { font-size: .84rem; line-height: 1.15; margin-bottom: 3px; }
+  .live-card__body p { font-size: .63rem; line-height: 1.38; margin-bottom: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .live-card__chips { gap: 3px; }
+  .live-card__chips li { font-size: .47rem; padding: 2px 5px; }
+  .live-card__chips li:nth-child(n+3) { display: none; }
+
+  .farm-more { margin-top: 36px; gap: 18px; }
+  .farm-more__cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .mini-farm { display: flex; flex-direction: column; border-radius: 14px; }
+  .mini-farm figure { aspect-ratio: 4 / 3; height: auto; min-height: 0; }
+  .mini-farm > div { padding: 7px 7px 9px; }
+  .mini-farm__icon { display: none; }
+  .mini-farm h4 { font-size: .74rem; line-height: 1.18; margin: 0; }
+  .mini-farm p { display: none; }
+
+  .farm-cycle { margin-top: 32px; padding: 20px 11px; border-radius: 20px; }
+  .farm-cycle__head { margin-bottom: 16px; }
+  .farm-cycle__head h3 { font-size: 1.28rem; }
+  .cycle-steps { gap: 7px; }
+  .cycle-steps li { padding: 11px 9px; border-radius: 13px; }
+  .cycle-steps__icon { width: 30px; height: 30px; border-radius: 9px; margin-bottom: 7px; }
+  .cycle-steps__icon .icon { width: 15px; height: 15px; }
+  .cycle-steps h4 { font-size: .88rem; margin-bottom: 3px; }
+  .cycle-steps p { font-size: .63rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+  .cycle-steps__no { top: 9px; right: 8px; font-size: .6rem; }
+  .farm-cycle__cta { margin-top: 16px; gap: 7px; }
+  .farm-cycle__cta .btn { padding: 8px 11px; font-size: .7rem; }
+
+  /* ---------- 7. Home: pillars, standards, news, collage & FAQ ---------- */
+  .pillars-grid { gap: 8px; }
+  .pillar-card { border-radius: 15px; padding: 0; overflow: hidden; }
+  .pillar-card > .pillar-card__media { margin: 0 0 8px; aspect-ratio: 16 / 7.6; }
+  .pillar-card > .pillar-card__icon { width: 26px; height: 26px; border-radius: 8px; margin: 0 9px 6px; }
+  .pillar-card > .pillar-card__icon .icon { width: 13px; height: 13px; }
+  .pillar-card > h3, .pillar-card > p { margin-left: 9px; margin-right: 9px; }
+  .pillar-card h3 { font-size: .84rem; line-height: 1.2; margin-bottom: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .pillar-card p { font-size: .64rem; line-height: 1.4; margin-bottom: 10px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+  .standards-grid { gap: 8px; }
+  .standard-card { border-radius: 15px; padding: 0; overflow: hidden; }
+  .standard-card > .standard-card__media { margin: 0 0 7px; aspect-ratio: 16 / 7; }
+  .standard-card > .standard-card__badge { width: 24px; height: 24px; border-radius: 7px; margin: 0 8px 5px; }
+  .standard-card > .standard-card__badge .icon { width: 12px; height: 12px; }
+  .standard-card > h3, .standard-card > p { margin-left: 8px; margin-right: 8px; }
+  .standard-card h3 { font-size: .8rem; line-height: 1.2; margin-bottom: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .standard-card p { font-size: .62rem; line-height: 1.38; margin-bottom: 9px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .news-grid > :first-child { grid-column: auto; }
+  .news-grid > :first-child .news-card__media { aspect-ratio: 16 / 10; }
+  .news-card { border-radius: 15px; box-shadow: 0 5px 14px rgba(11, 18, 48, .06); }
+  .news-card__media { aspect-ratio: 16 / 10; }
+  .news-card__tag { left: 7px; top: 7px; padding: 3px 6px; font-size: .44rem; letter-spacing: .05em; }
+  .news-card__body { padding: 8px 9px 10px; }
+  .news-card__meta { font-size: .46rem; letter-spacing: .06em; margin-bottom: 4px; justify-content: flex-start; gap: 4px; }
+  .news-card__meta span:last-child { display: none; }
+  .news-card h3 { font-size: .84rem; line-height: 1.22; margin-bottom: 5px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .news-card p { display: none; }
+  .news-card__link { font-size: .62rem; gap: 4px; }
+  .news-card__link .icon { width: 11px; height: 11px; }
+
+  .news-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 8px; margin-top: 10px; }
+  .news-list a { padding: 4px 6px 4px 4px; border-radius: 10px; font-size: .66rem; line-height: 1.25; gap: 6px; }
+  .news-list__thumb { width: 32px; height: 32px; border-radius: 8px; }
+  .news-list a .icon { width: 11px; height: 11px; }
+
+  .collage__grid { gap: 18px; }
+  .collage-stage { gap: 7px; }
+  .collage-card { padding: 4px 4px 6px; border-radius: 12px; }
+  .collage-card__label { font-size: .6rem; padding-top: 4px; }
+  .collage-card__label .icon { width: 11px; height: 11px; }
+
+  /* ---------- 8. Inner pages: programme cards (2-col, last spans) ---------- */
+  .program-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .program-card { border-radius: 15px; }
+  .program-card__media { aspect-ratio: 16 / 9.4; }
+  .program-card__no { top: 7px; left: 7px; font-size: .54rem; padding: 2px 6px; }
+  .program-card__tag { top: 7px; right: 7px; font-size: .43rem; padding: 3px 6px; letter-spacing: .04em; }
+  .program-card__body { padding: 8px 8px 10px; }
+  .program-card__body h3 { font-size: .84rem; line-height: 1.2; margin-bottom: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .program-card__body p { font-size: .63rem; line-height: 1.4; margin-bottom: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .program-card__meta { gap: 3px; }
+  .program-card__meta li { font-size: .47rem; padding: 2px 5px; }
+  .program-card__meta li:nth-child(n+2) { display: none; }
+  .program-grid:not(.program-grid--2) > .program-card:nth-child(3):last-child {
+    grid-column: 1 / -1; display: grid; grid-template-columns: 40% minmax(0, 1fr); align-items: stretch;
+  }
+  .program-grid:not(.program-grid--2) > .program-card:nth-child(3):last-child .program-card__media { height: 100%; min-height: 132px; aspect-ratio: auto; }
+  .program-grid:not(.program-grid--2) > .program-card:nth-child(3):last-child .program-card__body { padding: 11px 12px; justify-content: center; }
+  .program-grid:not(.program-grid--2) > .program-card:nth-child(3):last-child .program-card__body h3 { font-size: 1rem; -webkit-line-clamp: 3; }
+  .program-grid:not(.program-grid--2) > .program-card:nth-child(3):last-child .program-card__body p { font-size: .7rem; -webkit-line-clamp: 3; }
+  .program-grid--2 .program-card__body h3 { -webkit-line-clamp: 3; }
+  .program-grid--2 .program-card__body p { -webkit-line-clamp: 3; }
+
+  /* ---------- 9. Inner pages: info cards (3-col for 6, 2-col for 4) ---------- */
+  .info-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .info-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .info-card { border-radius: 15px; padding: 0; overflow: hidden; }
+  .info-card > .info-card__media { margin: 0 0 7px; aspect-ratio: 4 / 3; }
+  .info-card > .info-card__icon { display: none; }
+  .info-grid:not(.info-grid--4) .info-card h3 { margin: 0 7px 8px; font-size: .78rem; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .info-grid:not(.info-grid--4) .info-card p,
+  .info-grid:not(.info-grid--4) .info-card .link-arrow { display: none; }
+  .info-grid--4 .info-card > .info-card__media { aspect-ratio: 16 / 7.4; }
+  .info-grid--4 .info-card h3 { margin: 0 8px 3px; font-size: .84rem; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .info-grid--4 .info-card p { margin: 0 8px 9px; font-size: .64rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .info-grid--4 .info-card .link-arrow { display: none; }
+
+  /* ---------- 10. Inner pages: RTC & livestock cards ---------- */
+  .rtc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .rtc-card { padding: 0 0 10px; border-radius: 15px; }
+  .rtc-card::after { display: none; }
+  .rtc-card__media { margin: 0 0 8px; aspect-ratio: 16 / 9.2; }
+  .rtc-card__top { margin: 0 8px 5px; gap: 5px; }
+  .rtc-card__year { font-size: .47rem; padding: 2px 5px; gap: 3px; letter-spacing: .05em; }
+  .rtc-card__no { font-size: .74rem; }
+  .rtc-card h3 { font-size: .92rem; margin: 0 8px 3px; }
+  .rtc-card p { font-size: .64rem; line-height: 1.4; margin: 0 8px 6px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .rtc-card__facts { margin: 0 8px; gap: 3px; }
+  .rtc-card__facts span { font-size: .46rem; padding: 2px 5px; gap: 2px; }
+  .rtc-card__facts span:nth-child(n+2) { display: none; }
+  .rtc-card__facts .icon { width: 9px; height: 9px; }
+
+  .breed-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .breed-card { border-radius: 15px; }
+  .breed-card__media { aspect-ratio: 16 / 9.2; }
+  .breed-card__no { top: 7px; left: 7px; padding: 3px 6px; font-size: .43rem; gap: 3px; letter-spacing: .05em; }
+  .breed-card__no i { font-size: .58rem; }
+  .breed-card__body { padding: 8px 8px 10px; }
+  .breed-card__body h3 { font-size: .9rem; line-height: 1.18; margin-bottom: 3px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .breed-card__body p { font-size: .64rem; line-height: 1.4; margin-bottom: 6px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .breed-card__chips { gap: 3px; }
+  .breed-card__chips li { font-size: .46rem; padding: 2px 5px; }
+  .breed-card__chips li:nth-child(n+3) { display: none; }
+
+  /* ---------- 11. Inner pages: project, next & step cards ---------- */
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .project-card { border-radius: 15px; }
+  .project-card__media { aspect-ratio: 16 / 9.2; }
+  .project-card__tag { top: 7px; left: 7px; padding: 3px 6px; font-size: .43rem; letter-spacing: .04em; }
+  .project-card__body { padding: 8px 8px 10px; }
+  .project-card__body h3 { font-size: .84rem; line-height: 1.2; margin-bottom: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .project-card__body p { font-size: .63rem; line-height: 1.4; margin-bottom: 6px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .project-card__body .check-list { display: none; }
+  .project-card__body .btn-row { margin-top: auto; gap: 4px; }
+  .project-card__body .btn-row .btn { padding: 5px 7px; border-radius: 8px; font-size: .55rem; line-height: 1.2; white-space: normal; text-align: left; box-shadow: none; gap: 3px; }
+  .project-card__body .btn-row .btn .icon { width: 10px; height: 10px; }
+  .project-card__body .btn-row .link-arrow { display: none; }
+
+  .next-grid, .next-grid--4 { gap: 8px; }
+  .next-card { border-radius: 15px; }
+  .next-card__img { aspect-ratio: 16 / 8; margin-bottom: 7px; }
+  .next-card > small { margin: 0 8px 2px; font-size: .46rem; letter-spacing: .06em; }
+  .next-card > strong { margin: 0 8px 2px; font-size: .82rem; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .next-card > .next-card__text { margin: 0 8px 9px; font-size: .61rem; line-height: 1.38; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .next-card > .icon { top: 6px; right: 6px; width: 22px; height: 22px; padding: 5px; }
+
+  .step-grid { gap: 8px; }
+  .step-card { border-radius: 15px; padding: 0 0 10px; overflow: hidden; }
+  .step-card > .step-card__media { margin: 0 0 8px; aspect-ratio: 16 / 8.5; }
+  .step-card > .step-card__no { position: absolute; top: 7px; left: 7px; margin: 0; z-index: 2; padding: 2px 6px; border-radius: 999px; background: var(--gold); color: var(--ink); font-family: var(--font-body); font-style: normal; font-size: .54rem; font-weight: 800; line-height: 1.2; }
+  .step-card > h3, .step-card > p { margin-left: 9px; margin-right: 9px; }
+  .step-card h3 { font-size: .88rem; line-height: 1.2; margin-bottom: 3px; }
+  .step-card p { font-size: .64rem; line-height: 1.4; margin-bottom: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+
+  /* ---------- 12. Gallery, footer & misc ---------- */
+  .gallery-masonry { columns: 2; column-gap: 9px; }
+  .gallery-masonry .gallery-item { margin-bottom: 9px; border-radius: 13px; }
+  .gallery-masonry .gallery-item__cap { left: 8px; right: 8px; bottom: 7px; }
+  .gallery-masonry .gallery-item__cap strong { font-size: .72rem; line-height: 1.2; }
+  .gallery-masonry .gallery-item__cap small { font-size: .48rem; letter-spacing: .05em; }
+  .gallery-masonry .gallery-item__zoom { width: 24px; height: 24px; top: 7px; right: 7px; }
+
+  .footer__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 12px; padding-bottom: 30px; }
+  .footer__brand, .footer__col--contact { grid-column: 1 / -1; }
+  .footer__col { min-width: 0; }
+  .footer__col a { font-size: .7rem; line-height: 1.4; }
+  .footer__col h4 { font-size: .68rem; letter-spacing: .08em; margin-bottom: 8px; }
+
+  /* Compact CTA cards on phones */
+  .cta-panel, .cta-banner { padding: 22px 16px; border-radius: 20px; }
+  .contact-band__card { border-radius: 20px; padding: 22px 16px; }
+  .contact-band__phone { font-size: clamp(1.45rem, 7.4vw, 1.9rem); }
+}
