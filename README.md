@@ -42,4 +42,4 @@ Page meta comments: `@TITLE`, `@DESC`, `@OG`, optional `@PRELOAD`, `@HEAD`, `@NA
 - Floating **ADISA AI** widget on every page (`src/partials/ai.html`, `assets/js/adisa-ai.js`, `assets/css/ai.css`, `assets/js/adisa-ai-config.js`).
 - Identity: always ADISA AI, owned by Africa Dream International Sports Academy (system prompt enforced server-side in `functions/api/chat.js`).
 - Brain: serverless proxy `functions/api/chat.js` (Cloudflare Pages Function at `POST /api/chat`) defaults to **OpenRouter** free models (`AI_PROVIDER=openrouter`, `AI_BASE_URL=https://openrouter.ai/api/v1`, `AI_API_KEY`, `AI_MODEL=openrouter/free`, optional `AI_MODELS` fallback chain). Also supports OpenCode Console, FreeLLMAPI, Gemini and Groq via the same env vars. A built-in ADISA knowledge guide answers automatically if the AI endpoint is unavailable.
-- Local preview proxy: `tools/ai-proxy.ps1`. Free hosting & AI setup guide: `DEPLOY.md`.
+- Local preview proxy: `tools/ai-proxy.ps1`. Backend proxies for both Cloudflare Pages (`functions/api/chat.js`) and Netlify (`netlify/functions/chat.mjs` + `netlify.toml`). Free hosting & AI setup guide: `DEPLOY.md`.
