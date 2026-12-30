@@ -608,12 +608,8 @@
   <a class="ask-dock__btn ask-dock__btn--wa" href="https://wa.me/237690110552?text=Hello%20ADISA%2C%20I%27d%20like%20to%20know%20more." target="_blank" rel="noopener" aria-label="Chat with ADISA on WhatsApp" title="WhatsApp ADISA">
     <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
   </a>
-</div>
-  <!-- The floating enquiry desk has been replaced by ADISA AI (see ai.html). -->
-  <!-- ADISA AI assistant -->
-<div class="adisa-ai" id="adisaAi" data-state="closed">
-  <button class="adisa-ai__launcher" id="adisaAiOpen" type="button" aria-label="Ask ADISA AI" aria-expanded="false" aria-controls="adisaAiPanel">
-    <span class="adisa-ai__launcher-icon" aria-hidden="true">
+  <button class="ask-dock__ai" id="adisaAiOpen" type="button" aria-label="Ask ADISA AI" aria-expanded="false" aria-controls="adisaAiPanel">
+    <span class="ask-dock__ai-icon" aria-hidden="true">
       <svg class="ai-bot" viewBox="0 0 48 48" focusable="false">
         <line class="ai-bot__antenna" x1="24" y1="11.5" x2="24" y2="6.5"/>
         <circle class="ai-bot__bulb" cx="24" cy="4.6" r="2.5"/>
@@ -626,9 +622,12 @@
         <path class="ai-bot__smile" d="M19.4 27.9c1.3 1.8 2.9 2.6 4.6 2.6s3.3-.8 4.6-2.6"/>
       </svg>
     </span>
-    <span class="adisa-ai__launcher-text"><strong>ADISA AI</strong><small>Ask me anything</small></span>
+    <span class="ask-dock__ai-text">ADISA AI</span>
   </button>
-
+</div>
+  <!-- The floating enquiry desk has been replaced by ADISA AI (see ai.html). -->
+  <!-- ADISA AI assistant panel (launcher lives in the contact dock: partials/rail.html) -->
+<div class="adisa-ai" id="adisaAi" data-state="closed">
   <section class="adisa-ai__panel" id="adisaAiPanel" role="dialog" aria-modal="false" aria-labelledby="adisaAiTitle" aria-hidden="true">
     <header class="adisa-ai__head">
       <span class="adisa-ai__avatar" aria-hidden="true">
@@ -663,6 +662,7 @@
       <button type="button" class="adisa-ai__chip" data-q="How do I join ADISA?">How do I join ADISA?</button>
       <button type="button" class="adisa-ai__chip" data-q="Tell me about ADISA Farms">ADISA Farms</button>
       <button type="button" class="adisa-ai__chip" data-q="Football programmes at ADISA">Football</button>
+      <button type="button" class="adisa-ai__chip" data-q="What are the latest sports news and updates today?">Sports news today</button>
       <button type="button" class="adisa-ai__chip" data-q="Nutrition tips for young athletes">Nutrition tips</button>
       <button type="button" class="adisa-ai__chip" data-q="Farming tips for poultry and crops">Farming tips</button>
     </div>

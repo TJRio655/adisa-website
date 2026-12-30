@@ -23,6 +23,7 @@ const SYSTEM_PROMPT = [
   'WHAT YOU HELP WITH:',
   '- ADISA: programmes, football & Africa Dream FC, athletics, floorball, Be The Next (girls in sport), RTCs, ADISA Farms / Good Food, Good Performance, conservation (CSD), coaching, research, stories, gallery, contacts.',
   '- Sport advice, training tips, nutrition tips, agriculture & farming tips, conservation and general helpful advice & tips for young people.',
+  '- Sport news & live updates: when LIVE ONLINE INFORMATION is supplied below, use it to answer questions about current sport news, results, fixtures and other online/up-to-date information.',
   '- Answer in clear, warm, practical language. Use short paragraphs and bullet points. Keep most answers under 180 words unless the user asks for more detail.',
   '',
   'ADISA FACTS (use these; do not invent others):',
@@ -60,6 +61,118 @@ const CORS = {
   'Access-Control-Allow-Headers': 'Content-Type',
   'Access-Control-Allow-Methods': 'POST, OPTIONS'
 };
+/* ---------- Live web lookup (free sources: Google News RSS + Wikipedia) ---------- */
+const ONLINE_RX = /\b(latest|today|tonight|now|current|currently|recent|recently|update|updates|news|live|score|scores|result|results|standings|fixture|fixtures|schedule|transfer|transfers|breaking|online|yesterday|tomorrow|this (week|weekend|month|year)|next match|who won|final score|match today|league table|rankings?|2025|2026|2027)\b/i;
+const SPORTS_GENERIC_RX = /\b(sports? news|sport updates?|latest (in )?sports?|sports? headlines?|what'?s (new|happening) (in )?sports?|latest updates?)\b/i;
+const SPORTS_WORD_RX = /\b(sport|sports|football|soccer|athletics|basketball|tennis|rugby|cricket|match|league|cup|olympic|fifa|caf|nba|nfl|premier league|champions league|world cup|afcon|transfer)\b/i;
+
+function isOnlineQuery(q) { return ONLINE_RX.test(String(q || '')); }
+
+function decodeXml(s) {
+  return String(s || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, '')
+    .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
+}
+
+async function fetchTimed(url, ms) {
+  const c = new AbortController();
+  const t = setTimeout(() => c.abort(), ms);
+  try {
+    return await fetch(url, { signal: c.signal, headers: { 'User-Agent': 'Mozilla/5.0 (compatible; ADISA-AI/1.0; +https://www.africadreamisa.com)' } });
+  } finally { clearTimeout(t); }
+}
+
+function parseRssItems(xml, max) {
+  const out = [];
+  const parts = String(xml || '').split(/<item>/i).slice(1);
+  for (const p of parts) {
+    const title = decodeXml((p.match(/<title>([\s\S]*?)<\/title>/i) || [])[1]);
+    let link = decodeXml((p.match(/<link>([\s\S]*?)<\/link>/i) || [])[1]);
+    if (!link) link = decodeXml((p.match(/<guid[^>]*>([\s\S]*?)<\/guid>/i) || [])[1]);
+    const date = decodeXml((p.match(/<pubDate>([\s\S]*?)<\/pubDate>/i) || [])[1]);
+    const source = decodeXml((p.match(/<source[^>]*>([\s\S]*?)<\/source>/i) || [])[1]);
+    if (title && link && /^https?:\/\//i.test(link)) out.push({ title, url: link, source: source || 'Google News', date });
+    if (out.length >= max) break;
+  }
+  return out;
+}
+
+function cleanSearchQuery(q) {
+  return String(q || '')
+    .replace(/[?!.]+/g, ' ')
+    .replace(/\b(can you|could you|please|tell me|give me|do you know|what is|what are|whats|what's|what was|latest|news about|news on|updates? on|updates? about|update on|update about|today|now|current|currently|online|any|about|the)\b/gi, ' ')
+    .replace(/\s+/g, ' ').trim().slice(0, 120);
+}
+
+async function gatherWebContext(q) {
+  const results = [];
+  const generic = SPORTS_GENERIC_RX.test(q);
+  const query = cleanSearchQuery(q) || 'sports';
+  const feeds = [];
+  if (generic) {
+    feeds.push('https://news.google.com/rss/headlines/section/topic/SPORTS?hl=en-US&gl=US&ceid=US:en');
+  } else {
+    feeds.push('https://news.google.com/rss/search?q=' + encodeURIComponent(query + ' when:45d') + '&hl=en-US&gl=US&ceid=US:en');
+    if (SPORTS_WORD_RX.test(q)) feeds.push('https://news.google.com/rss/search?q=' + encodeURIComponent('sport ' + query + ' when:45d') + '&hl=en-US&gl=US&ceid=US:en');
+  }
+  for (const f of feeds) {
+    try {
+      const r = await fetchTimed(f, 8000);
+      if (r.ok) {
+        const items = parseRssItems(await r.text(), 6);
+        for (const it of items) { if (!results.some((x) => x.title === it.title)) results.push(it); }
+      }
+    } catch (e) {}
+    if (results.length >= 6) break;
+  }
+  let wikiData = null;
+  try {
+    const s = await fetchTimed('https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=' + encodeURIComponent(query) + '&format=json&utf8=1&srlimit=1', 6000);
+    if (s.ok) {
+      const sd = await s.json();
+      const hit = sd && sd.query && sd.query.search && sd.query.search[0];
+      if (hit && hit.title) {
+        const u = 'https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(hit.title.replace(/ /g, '_'));
+        const sr = await fetchTimed(u, 6000);
+        if (sr.ok) {
+          const jd = await sr.json();
+          if (jd && jd.extract) {
+            const page = jd.content_urls && jd.content_urls.desktop && jd.content_urls.desktop.page ? jd.content_urls.desktop.page : ('https://en.wikipedia.org/wiki/' + encodeURIComponent(hit.title.replace(/ /g, '_')));
+            wikiData = { title: jd.title || hit.title, extract: String(jd.extract).slice(0, 650), url: page };
+          }
+        }
+      }
+    }
+  } catch (e) {}
+  return { results: results.slice(0, 6), wiki: wikiData };
+}
+
+function buildWebSources(web) {
+  const out = [];
+  if (!web) return out;
+  (web.results || []).slice(0, 4).forEach((r) => out.push({ title: r.title, url: r.url, source: r.source, date: r.date || '' }));
+  if (web.wiki) out.push({ title: web.wiki.title, url: web.wiki.url, source: 'Wikipedia', date: '' });
+  return out;
+}
+
+function buildWebPrompt(web) {
+  if (!web || (!web.results.length && !web.wiki)) return '';
+  const lines = [];
+  lines.push('');
+  lines.push('LIVE ONLINE INFORMATION (retrieved just now, ' + new Date().toUTCString() + '). Use these fresh results to answer questions about current sport news, updates, scores, events and other online/up-to-date information:');
+  (web.results || []).forEach((r, i) => lines.push((i + 1) + '. ' + r.title + ' | ' + r.source + (r.date ? ' | ' + r.date : '') + ' | ' + r.url));
+  if (web.wiki) lines.push('WIKIPEDIA (' + web.wiki.title + '): ' + web.wiki.extract + ' | ' + web.wiki.url);
+  lines.push('Instructions for live info: summarise the most relevant fresh results clearly; include markdown links like [Source](url) using the URLs above; mention that online information changes; if the results are irrelevant, say you could not verify live details and suggest checking an official source. Never invent scores, fixtures, dates or news.');
+  return lines.join('\n');
+}
+
+function buildWebFallback(web) {
+  const lines = ['Here is the latest information I found online:', ''];
+  (web.results || []).slice(0, 5).forEach((r) => lines.push('- [' + r.title + '](' + r.url + ') — ' + r.source + (r.date ? ' (' + r.date + ')' : '')));
+  if (web.wiki) lines.push('', '**' + web.wiki.title + ':** ' + web.wiki.extract + ' ([Wikipedia](' + web.wiki.url + '))');
+  lines.push('', 'Online information changes quickly - check the links above for details.');
+  return lines.join('\n');
+}
+
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -103,7 +216,9 @@ export default async function handler(req) {
   const url = /\/chat\/completions$/i.test(base) ? base : base + '/chat/completions';
   const apiKey = env.AI_API_KEY || env.OPENROUTER_API_KEY || env.OPENCODE_API_KEY || '';
   const models = pickModels(env, provider);
-  const systemPrompt = env.AI_SYSTEM_PROMPT || SYSTEM_PROMPT;
+  const lastUser = history[history.length - 1].content;
+  const web = isOnlineQuery(lastUser) ? await gatherWebContext(lastUser) : null;
+  const systemPrompt = (env.AI_SYSTEM_PROMPT || SYSTEM_PROMPT) + (web ? buildWebPrompt(web) : '');
   const isOpenRouter = provider === 'openrouter' || /openrouter\.ai/i.test(base);
   if (!apiKey && provider !== 'freellmapi') return json({ error: 'not_configured', reply: '' }, 503);
 
@@ -130,11 +245,14 @@ export default async function handler(req) {
       if (data && data.error) { lastError = 'provider_error'; continue; }
       const reply = readReply(data);
       if (!reply) { lastError = 'empty_reply'; continue; }
-      return json({ reply, source: 'ai', model }, 200);
+      return json({ reply, source: 'ai', model, web: !!(web && ((web.results && web.results.length) || web.wiki)), sources: buildWebSources(web) }, 200);
     } catch (err) {
       clearTimeout(timer);
       lastError = (err && err.name === 'AbortError') ? 'timeout' : 'network_error';
     }
+  }
+  if (web && ((web.results && web.results.length) || web.wiki)) {
+    return json({ reply: buildWebFallback(web), source: 'web', web: true, sources: buildWebSources(web) }, 200);
   }
   return json({ error: lastError, reply: '' }, 502);
 }

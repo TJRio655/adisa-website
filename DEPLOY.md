@@ -65,6 +65,23 @@ ADISA AI always presents itself as **ADISA AI** owned by **Africa Dream Internat
 
 ---
 
+## Live sport news & online info
+
+ADISA AI can answer with **fresh online information** — sport news, updates, results, fixtures and general live facts — using free sources that need no extra API key:
+
+- **Google News RSS** (sport headlines / targeted search over the last 45 days)
+- **Wikipedia API** (summary for factual lookups)
+
+How it works:
+- When a visitor asks something with online intent (words like *latest, today, news, update, live, current, score, results, fixtures, standings, transfer, online, yesterday, who won, 2026…*), the proxy fetches fresh results **before** calling the AI model and passes them as `LIVE ONLINE INFORMATION`. The model summarises them and cites links.
+- The reply shows small **“Live sources”** chips under the message linking to the original articles / Wikipedia page.
+- If the AI model is unavailable or rate-limited, the proxy still returns the live results as a headline list with links — so online answers keep working even without the LLM.
+- Questions like “Who are you?”, “How do I join ADISA?” or ADISA programmes do **not** trigger a web lookup — they use the ADISA knowledge/LLM path.
+- Try it from the **“Sports news today”** quick chip in the ADISA AI panel.
+- Works identically on Cloudflare Pages, Netlify and the local proxy (`tools/ai-proxy.ps1`). Online information changes quickly — the assistant is instructed never to invent scores, dates or news and to advise checking official sources.
+
+---
+
 ## Other AI providers (same env vars, both hosts)
 | Provider | `AI_PROVIDER` | `AI_BASE_URL` | Example `AI_MODEL` |
 | --- | --- | --- | --- |

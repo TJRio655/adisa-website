@@ -105,3 +105,36 @@
 @media (prefers-reduced-motion: reduce) {
   .ai-bot, .ai-bot__eye, .ai-bot__smile, .ai-bot__bulb { animation: none !important; }
 }
+/* ---------- ADISA AI inside the contact dock ---------- */
+.adisa-ai { position: static; right: auto; bottom: auto; z-index: auto; }
+.adisa-ai__panel { bottom: 78px; }
+.ask-dock__ai { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 15px 0 5px; border: 0; border-radius: 999px; background: linear-gradient(135deg, var(--orange), #D62D00); color: #fff; font-family: var(--font-body); font-size: .8rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; cursor: pointer; box-shadow: 0 8px 18px rgba(230, 49, 0, .35); transition: background .25s, transform .25s var(--ease), box-shadow .25s; flex: none; }
+.ask-dock__ai:hover { background: linear-gradient(135deg, #F03A08, var(--orange-dark)); transform: translateY(-2px); box-shadow: 0 12px 22px rgba(230, 49, 0, .42); }
+.ask-dock__ai.is-active { transform: none; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .38), 0 6px 14px rgba(230, 49, 0, .3); }
+.ask-dock__ai-icon { width: 32px; height: 32px; border-radius: 50%; background: #111A3A; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; flex: none; }
+.ask-dock__ai-icon .ai-bot { width: 25px; height: 25px; animation: aiBob 3.8s ease-in-out infinite; }
+.ask-dock__ai:hover .ai-bot__eye, .ask-dock__ai.is-active .ai-bot__eye { animation-duration: 1.5s; }
+.ask-dock__ai:hover .ai-bot { animation-duration: 1.4s; }
+.ask-dock__ai-text { white-space: nowrap; line-height: 1; padding-top: 1px; }
+@media (max-width: 720px) {
+  .ask-dock__ai { height: 38px; padding: 0 12px 0 4px; gap: 6px; font-size: .7rem; letter-spacing: .03em; }
+  .ask-dock__ai-icon { width: 30px; height: 30px; }
+  .ask-dock__ai-icon .ai-bot { width: 23px; height: 23px; }
+  .adisa-ai__panel { bottom: 68px; }
+  .hero__arrows { margin-right: 212px; }
+}
+@media (max-width: 380px) {
+  .ask-dock__ai { font-size: .66rem; padding: 0 10px 0 4px; }
+  .hero__arrows { margin-right: 210px; }
+}
+@media (max-width: 380px) { .hero__arrows { margin-right: 226px; } }
+
+@media (max-width: 380px) { .hero__counter { display: none; } .hero__arrows { margin-left: 0; margin-right: 0; } }
+
+/* ---------- ADISA AI: live web sources ---------- */
+.adisa-ai__msg-main { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.adisa-ai__msg--user .adisa-ai__msg-main { align-items: flex-end; }
+.adisa-ai__sources { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.adisa-ai__sources span { font-size: .56rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--orange); }
+.adisa-ai__sources a { display: inline-block; max-width: 190px; padding: 3px 9px; border-radius: 999px; background: #fff; border: 1px solid rgba(17, 25, 54, .12); color: #2A3354; font-size: .63rem; font-weight: 700; text-decoration: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: border-color .2s, color .2s; }
+.adisa-ai__sources a:hover { border-color: var(--orange); color: var(--orange); }

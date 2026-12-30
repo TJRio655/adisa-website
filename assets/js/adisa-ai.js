@@ -12,7 +12,7 @@
   const cfg = Object.assign({ endpoint: 'api/chat', mode: 'auto', maxHistory: 10, directUrl: '', directKey: '', directModel: '' }, window.ADISA_AI_CONFIG || {});
 
   const $ = function (sel, ctx) { return (ctx || doc).querySelector(sel); };
-  const openBtn = $('#adisaAiOpen', root);
+  const openBtn = doc.getElementById('adisaAiOpen');
   const closeBtn = $('#adisaAiClose', root);
   const clearBtn = $('#adisaAiClear', root);
   const panel = $('#adisaAiPanel', root);
@@ -22,6 +22,7 @@
   const sendBtn = $('#adisaAiSend', root);
   const chips = $('#adisaAiChips', root);
   if (!openBtn || !panel || !msgBox || !form || !input) return;
+  openBtn.classList.add('is-ready');
 
   const STORE_KEY = 'adisa-ai-chat-v1';
   const BOT_SVG = '<svg class="ai-bot" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><line class="ai-bot__antenna" x1="24" y1="11.5" x2="24" y2="6.5"/><circle class="ai-bot__bulb" cx="24" cy="4.6" r="2.5"/><rect class="ai-bot__ear" x="3.2" y="21" width="4.6" height="8.6" rx="2.3"/><rect class="ai-bot__ear" x="40.2" y="21" width="4.6" height="8.6" rx="2.3"/><rect class="ai-bot__head" x="7" y="11" width="34" height="28" rx="11"/><rect class="ai-bot__screen" x="12.5" y="16.5" width="23" height="17" rx="7.5"/><circle class="ai-bot__eye ai-bot__eye--l" cx="19.6" cy="23.4" r="2.3"/><circle class="ai-bot__eye ai-bot__eye--r" cx="28.4" cy="23.4" r="2.3"/><path class="ai-bot__smile" d="M19.4 27.9c1.3 1.8 2.9 2.6 4.6 2.6s3.3-.8 4.6-2.6"/></svg>';
@@ -99,10 +100,26 @@
       av.innerHTML = BOT_SVG;
       wrap.appendChild(av);
     }
+    const main = doc.createElement('div');
+    main.className = 'adisa-ai__msg-main';
     const body = doc.createElement('div');
     body.className = 'adisa-ai__bubble';
     body.innerHTML = format(msg.content);
-    wrap.appendChild(body);
+    main.appendChild(body);
+    if (msg.role === 'assistant' && Array.isArray(msg.sources) && msg.sources.length) {
+      const src = doc.createElement('div');
+      src.className = 'adisa-ai__sources';
+      let html = '<span>Live sources</span>';
+      msg.sources.slice(0, 5).forEach(function (s) {
+        const u = safeUrl(s && s.url);
+        if (!u) return;
+        const label = (s.source || 'Source') + ' - ' + String(s.title || '').slice(0, 44);
+        html += '<a href="' + escapeHtml(u) + '" target="_blank" rel="noopener">' + escapeHtml(label) + '</a>';
+      });
+      src.innerHTML = html;
+      main.appendChild(src);
+    }
+    wrap.appendChild(main);
     return wrap;
   }
   function render() {
@@ -248,7 +265,7 @@
       const data = await res.json();
       const reply = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
       if (!reply) throw new Error('empty');
-      return String(reply).trim();
+      return { reply: String(reply).trim(), sources: [] };
     }
     // serverless proxy mode
     const res = await withTimeout(fetch(endpoint(), {
@@ -259,7 +276,7 @@
     if (!res.ok) throw new Error('proxy_' + res.status);
     const data = await res.json();
     if (!data || typeof data.reply !== 'string' || !data.reply.trim()) throw new Error('empty');
-    return data.reply.trim();
+    return { reply: data.reply.trim(), sources: Array.isArray(data.sources) ? data.sources : [] };
   }
 
   const SERVER_STYLE_PROMPT = "You are ADISA AI, the official assistant of Africa Dream International Sports Academy (ADISA) in Limbe, Cameroon. You belong to ADISA. Help with ADISA programmes, ADISA Farms, sport, training, nutrition, agriculture and general tips.";
@@ -274,17 +291,22 @@
     scrollBottom();
     showTyping();
     let reply = '';
+    let sources = [];
     if (cfg.mode !== 'offline') {
-      try { reply = await askAI(q); } catch (err) { reply = ''; }
+      try {
+        const result = await askAI(q);
+        if (result && result.reply) { reply = result.reply; sources = result.sources || []; }
+      } catch (err) { reply = ''; }
     }
     if (!reply) {
       // small delay so the built-in guide feels considered, then answer
       await new Promise(function (r) { window.setTimeout(r, 420); });
       reply = answerFromKnowledge(q);
+      sources = [];
     }
     hideTyping();
-    messages.push({ role: 'assistant', content: reply });
-    msgBox.appendChild(bubble({ role: 'assistant', content: reply }, 'adisa-ai__msg--new'));
+    messages.push({ role: 'assistant', content: reply, sources: sources });
+    msgBox.appendChild(bubble({ role: 'assistant', content: reply, sources: sources }, 'adisa-ai__msg--new'));
     save();
     scrollBottom();
     setBusy(false);
@@ -296,6 +318,7 @@
     root.setAttribute('data-state', open ? 'open' : 'closed');
     panel.setAttribute('aria-hidden', String(!open));
     openBtn.setAttribute('aria-expanded', String(open));
+    openBtn.classList.toggle('is-active', open);
     if (open) {
       window.setTimeout(function () { if (!window.matchMedia || window.innerWidth > 640) { try { input.focus({ preventScroll: true }); } catch (err) { input.focus(); } } }, 80);
       scrollBottom();
