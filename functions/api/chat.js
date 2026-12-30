@@ -75,7 +75,7 @@ const CORS = {
   'Access-Control-Allow-Methods': 'POST, OPTIONS'
 };
 
-/* ---------- Live web lookup (free sources: Google News RSS + Wikipedia) ---------- */
+/* ---------- Live web lookup (free sources: Google News, Bing News, ESPN RSS + Wikipedia) ---------- */
 const ONLINE_RX = /\b(latest|today|tonight|now|current|currently|recent|recently|update|updates|news|live|score|scores|result|results|standings|fixture|fixtures|schedule|transfer|transfers|breaking|online|yesterday|tomorrow|this (week|weekend|month|year)|next match|who won|final score|match today|league table|rankings?|2025|2026|2027)\b/i;
 const SPORTS_GENERIC_RX = /\b(sports? news|sport updates?|latest (in )?sports?|sports? headlines?|what'?s (new|happening) (in )?sports?|latest updates?)\b/i;
 const SPORTS_WORD_RX = /\b(sport|sports|football|soccer|athletics|basketball|tennis|rugby|cricket|match|league|cup|olympic|fifa|caf|nba|nfl|premier league|champions league|world cup|afcon|transfer)\b/i;
@@ -87,24 +87,32 @@ function decodeXml(s) {
     .replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
 }
 
-async function fetchTimed(url, ms) {
+async function fetchTimed(url, ms, accept) {
   const c = new AbortController();
   const t = setTimeout(() => c.abort(), ms);
   try {
-    return await fetch(url, { signal: c.signal, headers: { 'User-Agent': 'Mozilla/5.0 (compatible; ADISA-AI/1.0; +https://www.africadreamisa.com)' } });
+    return await fetch(url, {
+      signal: c.signal,
+      redirect: 'follow',
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (compatible; ADISA-AI/1.0; +https://www.africadreamisa.com)',
+        'Accept': accept || 'application/rss+xml, application/xml, text/xml, application/json, */*'
+      }
+    });
   } finally { clearTimeout(t); }
 }
 
 function parseRssItems(xml, max) {
   const out = [];
-  const parts = String(xml || '').split(/<item>/i).slice(1);
-  for (const p of parts) {
-    const title = decodeXml((p.match(/<title>([\s\S]*?)<\/title>/i) || [])[1]);
-    let link = decodeXml((p.match(/<link>([\s\S]*?)<\/link>/i) || [])[1]);
+  const parts = String(xml || '').split(/<item[\s>]/i).slice(1);
+  for (const raw of parts) {
+    const p = '<item ' + raw;
+    const title = decodeXml((p.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1]);
+    let link = decodeXml((p.match(/<link[^>]*>([\s\S]*?)<\/link>/i) || [])[1]);
     if (!link) link = decodeXml((p.match(/<guid[^>]*>([\s\S]*?)<\/guid>/i) || [])[1]);
-    const date = decodeXml((p.match(/<pubDate>([\s\S]*?)<\/pubDate>/i) || [])[1]);
+    const date = decodeXml((p.match(/<pubDate[^>]*>([\s\S]*?)<\/pubDate>/i) || [])[1]);
     const source = decodeXml((p.match(/<source[^>]*>([\s\S]*?)<\/source>/i) || [])[1]);
-    if (title && link && /^https?:\/\//i.test(link)) out.push({ title, url: link, source: source || 'Google News', date });
+    if (title && link && /^https?:\/\//i.test(link)) out.push({ title, url: link, source: source || '', date });
     if (out.length >= max) break;
   }
   return out;
@@ -117,53 +125,78 @@ function cleanSearchQuery(q) {
     .replace(/\s+/g, ' ').trim().slice(0, 120);
 }
 
-async function gatherWebContext(q) {
+function tokenWords(s) {
+  const stop = ['the', 'and', 'for', 'with', 'news', 'latest', 'today', 'update', 'updates', 'from', 'about', 'sport', 'sports', 'what', 'are', 'who', 'when', 'where', 'how', 'current', 'online', 'live', 'this', 'that', 'have', 'has', 'was', 'were', 'will', 'can', 'you', 'your'];
+  return String(s || '').toLowerCase().match(/[a-z0-9]{3,}/g) ? String(s || '').toLowerCase().match(/[a-z0-9]{3,}/g).filter(function (w) { return stop.indexOf(w) < 0; }) : [];
+}
+
+async function gatherWebContext(q, debug) {
+  const dbg = [];
   const results = [];
   const generic = SPORTS_GENERIC_RX.test(q);
-  const query = cleanSearchQuery(q) || 'sports';
-  const feeds = [];
+  const query = cleanSearchQuery(q) || 'sports news';
+  let feeds = [];
   if (generic) {
-    feeds.push('https://news.google.com/rss/headlines/section/topic/SPORTS?hl=en-US&gl=US&ceid=US:en');
+    feeds = [
+      ['https://news.google.com/rss/headlines/section/topic/SPORTS?hl=en-US&gl=US&ceid=US:en', 'GoogleNewsSports'],
+      ['https://www.espn.com/espn/rss/news', 'ESPN'],
+      ['https://www.skysports.com/rss/12040', 'SkySports'],
+      ['https://www.bing.com/news/search?q=sports&format=RSS&setlang=en', 'BingNews']
+    ];
   } else {
-    feeds.push('https://news.google.com/rss/search?q=' + encodeURIComponent(query + ' when:45d') + '&hl=en-US&gl=US&ceid=US:en');
-    if (SPORTS_WORD_RX.test(q)) feeds.push('https://news.google.com/rss/search?q=' + encodeURIComponent('sport ' + query + ' when:45d') + '&hl=en-US&gl=US&ceid=US:en');
+    feeds = [
+      ['https://news.google.com/rss/search?q=' + encodeURIComponent(query + ' when:45d') + '&hl=en-US&gl=US&ceid=US:en', 'GoogleNews'],
+      ['https://www.bing.com/news/search?q=' + encodeURIComponent(query) + '&format=RSS&setlang=en', 'BingNews']
+    ];
+    if (SPORTS_WORD_RX.test(q)) feeds.push(['https://news.google.com/rss/search?q=' + encodeURIComponent(query + ' sport when:45d') + '&hl=en-US&gl=US&ceid=US:en', 'GoogleNewsSport']);
   }
   for (const f of feeds) {
-    try {
-      const r = await fetchTimed(f, 8000);
-      if (r.ok) {
-        const items = parseRssItems(await r.text(), 6);
-        for (const it of items) { if (!results.some((x) => x.title === it.title)) results.push(it); }
-      }
-    } catch (e) {}
     if (results.length >= 6) break;
+    try {
+      const r = await fetchTimed(f[0], 8000);
+      if (!r.ok) { if (debug) dbg.push(f[1] + ':HTTP' + r.status); continue; }
+      const items = parseRssItems(await r.text(), 6);
+      if (debug) dbg.push(f[1] + ':' + items.length);
+      for (const it of items) {
+        if (!it.source) it.source = f[1].replace(/([a-z])([A-Z])/g, '$1 $2');
+        if (!results.some(function (x) { return x.title === it.title; })) results.push(it);
+        if (results.length >= 6) break;
+      }
+    } catch (e) { if (debug) dbg.push(f[1] + ':ERR'); }
   }
   let wikiData = null;
-  try {
-    const s = await fetchTimed('https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=' + encodeURIComponent(query) + '&format=json&utf8=1&srlimit=1', 6000);
-    if (s.ok) {
-      const sd = await s.json();
-      const hit = sd && sd.query && sd.query.search && sd.query.search[0];
-      if (hit && hit.title) {
-        const u = 'https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(hit.title.replace(/ /g, '_'));
-        const sr = await fetchTimed(u, 6000);
-        if (sr.ok) {
-          const jd = await sr.json();
-          if (jd && jd.extract) {
-            const page = jd.content_urls && jd.content_urls.desktop && jd.content_urls.desktop.page ? jd.content_urls.desktop.page : ('https://en.wikipedia.org/wiki/' + encodeURIComponent(hit.title.replace(/ /g, '_')));
-            wikiData = { title: jd.title || hit.title, extract: String(jd.extract).slice(0, 650), url: page };
-          }
+  if (!generic) {
+    try {
+      const words = tokenWords(query);
+      const s = await fetchTimed('https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=' + encodeURIComponent(query) + '&format=json&utf8=1&srlimit=1', 6000, 'application/json');
+      if (s.ok) {
+        const sd = await s.json();
+        const hit = sd && sd.query && sd.query.search && sd.query.search[0];
+        if (hit && hit.title) {
+          const tl = String(hit.title).toLowerCase();
+          const relevant = !words.length || words.some(function (w) { return tl.indexOf(w) >= 0 || tl.split(/\s+/).some(function (t) { return t.length > 3 && w.indexOf(t) >= 0; }); });
+          if (relevant) {
+            const sr = await fetchTimed('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(hit.title.replace(/ /g, '_')), 6000, 'application/json');
+            if (sr.ok) {
+              const jd = await sr.json();
+              if (jd && jd.extract) {
+                const page = jd.content_urls && jd.content_urls.desktop && jd.content_urls.desktop.page ? jd.content_urls.desktop.page : ('https://en.wikipedia.org/wiki/' + encodeURIComponent(hit.title.replace(/ /g, '_')));
+                wikiData = { title: jd.title || hit.title, extract: String(jd.extract).slice(0, 650), url: page };
+                if (debug) dbg.push('wiki:ok');
+              }
+            }
+          } else if (debug) dbg.push('wiki:skip');
         }
       }
-    }
-  } catch (e) {}
-  return { results: results.slice(0, 6), wiki: wikiData };
+    } catch (e) { if (debug) dbg.push('wiki:ERR'); }
+  }
+  return { results: results.slice(0, 6), wiki: wikiData, debug: debug ? dbg.join(' | ') : '' };
 }
 
 function buildWebSources(web) {
   const out = [];
   if (!web) return out;
-  (web.results || []).slice(0, 4).forEach((r) => out.push({ title: r.title, url: r.url, source: r.source, date: r.date || '' }));
+  (web.results || []).slice(0, 4).forEach((r) => out.push({ title: r.title, url: r.url, source: r.source || 'News', date: r.date || '' }));
   if (web.wiki) out.push({ title: web.wiki.title, url: web.wiki.url, source: 'Wikipedia', date: '' });
   return out;
 }
@@ -173,7 +206,7 @@ function buildWebPrompt(web) {
   const lines = [];
   lines.push('');
   lines.push('LIVE ONLINE INFORMATION (retrieved just now, ' + new Date().toUTCString() + '). Use these fresh results to answer questions about current sport news, updates, scores, events and other online/up-to-date information:');
-  (web.results || []).forEach((r, i) => lines.push((i + 1) + '. ' + r.title + ' | ' + r.source + (r.date ? ' | ' + r.date : '') + ' | ' + r.url));
+  (web.results || []).forEach((r, i) => lines.push((i + 1) + '. ' + r.title + ' | ' + (r.source || 'News') + (r.date ? ' | ' + r.date : '') + ' | ' + r.url));
   if (web.wiki) lines.push('WIKIPEDIA (' + web.wiki.title + '): ' + web.wiki.extract + ' | ' + web.wiki.url);
   lines.push('Instructions for live info: summarise the most relevant fresh results clearly; include markdown links like [Source](url) using the URLs above; mention that online information changes; if the results are irrelevant, say you could not verify live details and suggest checking an official source. Never invent scores, fixtures, dates or news.');
   return lines.join('\n');
@@ -181,7 +214,7 @@ function buildWebPrompt(web) {
 
 function buildWebFallback(web) {
   const lines = ['Here is the latest information I found online:', ''];
-  (web.results || []).slice(0, 5).forEach((r) => lines.push('- [' + r.title + '](' + r.url + ') — ' + r.source + (r.date ? ' (' + r.date + ')' : '')));
+  (web.results || []).slice(0, 5).forEach((r) => lines.push('- [' + r.title + '](' + r.url + ') — ' + (r.source || 'News') + (r.date ? ' (' + r.date + ')' : '')));
   if (web.wiki) lines.push('', '**' + web.wiki.title + ':** ' + web.wiki.extract + ' ([Wikipedia](' + web.wiki.url + '))');
   lines.push('', 'Online information changes quickly - check the links above for details.');
   return lines.join('\n');
@@ -251,7 +284,7 @@ export async function onRequestPost(context) {
   const apiKey = env.AI_API_KEY || env.OPENROUTER_API_KEY || env.OPENCODE_API_KEY || '';
   const models = pickModels(env, provider);
   const lastUser = history[history.length - 1].content;
-  const web = isOnlineQuery(lastUser) ? await gatherWebContext(lastUser) : null;
+  const web = isOnlineQuery(lastUser) ? await gatherWebContext(lastUser, env.AI_DEBUG === '1') : null;
   const systemPrompt = (env.AI_SYSTEM_PROMPT || SYSTEM_PROMPT) + (web ? buildWebPrompt(web) : '');
   const isOpenRouter = provider === 'openrouter' || /openrouter\.ai/i.test(base);
 
@@ -302,7 +335,7 @@ export async function onRequestPost(context) {
       if (data && data.error) { lastError = 'provider_error'; continue; }
       const reply = readReply(data);
       if (!reply) { lastError = 'empty_reply'; continue; }
-      return json({ reply, source: 'ai', model, web: !!(web && ((web.results && web.results.length) || web.wiki)), sources: buildWebSources(web) }, 200);
+      return json(Object.assign({ reply, source: 'ai', model, web: !!(web && ((web.results && web.results.length) || web.wiki)), sources: buildWebSources(web) }, env.AI_DEBUG === '1' && web && web.debug ? { debug: web.debug } : {}), 200);
     } catch (err) {
       clearTimeout(timer);
       lastError = (err && err.name === 'AbortError') ? 'timeout' : 'network_error';
@@ -310,7 +343,7 @@ export async function onRequestPost(context) {
   }
 
   if (web && ((web.results && web.results.length) || web.wiki)) {
-    return json({ reply: buildWebFallback(web), source: 'web', web: true, sources: buildWebSources(web) }, 200);
+    return json(Object.assign({ reply: buildWebFallback(web), source: 'web', web: true, sources: buildWebSources(web) }, env.AI_DEBUG === '1' && web && web.debug ? { debug: web.debug } : {}), 200);
   }
   return json({ error: lastError, reply: '' }, 502);
 }
