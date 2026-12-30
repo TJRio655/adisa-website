@@ -1,0 +1,35 @@
+<aside class="chat-panel" id="chatPanel" aria-hidden="true" aria-label="ADISA enquiry desk">
+  <div class="chat-panel__head">
+    <div class="chat-panel__avatar" aria-hidden="true"><img src="assets/img/logo.png" alt="" width="40" height="40"></div>
+    <div>
+      <span class="chat-panel__kicker">ADISA Enquiry Desk</span>
+      <strong>How can we help?</strong>
+    </div>
+    <button class="chat-panel__close" id="chatClose" type="button" aria-label="Close enquiry desk">
+      <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+    </button>
+  </div>
+  <div class="chat-panel__body">
+    <div class="chat-bubble">
+      <p>Hello! Pick a topic below, add a note, &amp; we’ll prepare it for WhatsApp or email so the right ADISA team can reply.</p>
+    </div>
+    <div class="chat-topics" role="group" aria-label="Choose a topic">
+      <button type="button" class="chat-topic" data-topic="Sport" data-message="Hello ADISA, I'd like to join a sport programme. My name is ">Join as an athlete</button>
+      <button type="button" class="chat-topic" data-topic="Girls in sport" data-message="Hello ADISA, I'd like to know more about Be The Next and girls' sport programmes. ">Be The Next (girls)</button>
+      <button type="button" class="chat-topic" data-topic="ADISA Farms" data-message="Hello ADISA Farms, I'd like to order or learn more about your fresh farm produce. ">Buy ADISA Farms produce</button>
+      <button type="button" class="chat-topic" data-topic="Partnership" data-message="Hello ADISA, I'd like to explore a partnership or sponsorship. ">Partner with ADISA</button>
+      <button type="button" class="chat-topic" data-topic="Visit an RTC" data-message="Hello ADISA, I'd like to visit or find my nearest RTC in Limbe, Buea, Tiko or Douala. ">Visit an RTC</button>
+    </div>
+    <label class="chat-label" for="chatDraft">Your message</label>
+    <textarea id="chatDraft" class="chat-draft" rows="3" maxlength="700" placeholder="Choose a topic or write your message here…"></textarea>
+    <div class="chat-actions">
+      <a class="btn btn--wa btn--sm" id="chatWhatsApp" href="https://wa.me/237690110552" target="_blank" rel="noopener">
+        <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> WhatsApp
+      </a>
+      <a class="btn btn--outline btn--sm" id="chatEmail" href="mailto:info@africadreamisa.com">
+        <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg> Email
+      </a>
+    </div>
+    <p class="chat-note"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg> Replies come from the ADISA team during working hours (Mon–Sat, 8:00–18:00).</p>
+  </div>
+</aside>

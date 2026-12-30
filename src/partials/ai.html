@@ -1,0 +1,44 @@
+<!-- ADISA AI assistant -->
+<div class="adisa-ai" id="adisaAi" data-state="closed">
+  <button class="adisa-ai__launcher" id="adisaAiOpen" type="button" aria-label="Ask ADISA AI" aria-expanded="false" aria-controls="adisaAiPanel">
+    <span class="adisa-ai__launcher-icon" aria-hidden="true"><svg class="icon"><use href="#i-sparkles"></use></svg></span>
+    <span class="adisa-ai__launcher-text"><strong>ADISA AI</strong><small>Ask me anything</small></span>
+    <span class="adisa-ai__online" aria-hidden="true"></span>
+  </button>
+
+  <section class="adisa-ai__panel" id="adisaAiPanel" role="dialog" aria-modal="false" aria-labelledby="adisaAiTitle" aria-hidden="true">
+    <header class="adisa-ai__head">
+      <span class="adisa-ai__avatar" aria-hidden="true"><img src="assets/img/logo.png" alt="" width="40" height="40"></span>
+      <div class="adisa-ai__title">
+        <strong id="adisaAiTitle">ADISA AI</strong>
+        <small><span class="adisa-ai__dot" aria-hidden="true"></span> Official ADISA assistant &middot; Sport, farms &amp; tips</small>
+      </div>
+      <button class="adisa-ai__icon-btn" id="adisaAiClear" type="button" aria-label="Start a new chat" title="New chat">
+        <svg class="icon" aria-hidden="true"><use href="#i-recycle"></use></svg>
+      </button>
+      <button class="adisa-ai__icon-btn" id="adisaAiClose" type="button" aria-label="Close ADISA AI" title="Close">
+        <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+      </button>
+    </header>
+
+    <div class="adisa-ai__messages" id="adisaAiMessages" role="log" aria-live="polite" aria-label="ADISA AI conversation"></div>
+
+    <div class="adisa-ai__chips" id="adisaAiChips" aria-label="Suggested questions">
+      <button type="button" class="adisa-ai__chip" data-q="Who are you and who owns you?">Who are you?</button>
+      <button type="button" class="adisa-ai__chip" data-q="How do I join ADISA?">How do I join ADISA?</button>
+      <button type="button" class="adisa-ai__chip" data-q="Tell me about ADISA Farms">ADISA Farms</button>
+      <button type="button" class="adisa-ai__chip" data-q="Football programmes at ADISA">Football</button>
+      <button type="button" class="adisa-ai__chip" data-q="Nutrition tips for young athletes">Nutrition tips</button>
+      <button type="button" class="adisa-ai__chip" data-q="Farming tips for poultry and crops">Farming tips</button>
+    </div>
+
+    <form class="adisa-ai__form" id="adisaAiForm" autocomplete="off">
+      <label class="sr-only" for="adisaAiInput">Ask ADISA AI a question</label>
+      <textarea class="adisa-ai__input" id="adisaAiInput" rows="1" maxlength="600" placeholder="Ask about sport, farms, training or tips..." enterkeyhint="send"></textarea>
+      <button class="adisa-ai__send" id="adisaAiSend" type="submit" aria-label="Send question">
+        <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>
+      </button>
+    </form>
+    <p class="adisa-ai__note">ADISA AI is ADISA&rsquo;s own assistant &amp; may make mistakes - confirm details with the <a href="contact.html">ADISA team</a>.</p>
+  </section>
+</div>
