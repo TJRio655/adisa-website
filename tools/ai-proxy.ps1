@@ -66,19 +66,34 @@ while ($listener.IsListening) {
       if (-not $UpstreamBase) { Send-Json $res @{ error = 'not_configured'; reply = '' } 503; continue }
       $url = $UpstreamBase.TrimEnd('/')
       if ($url -notmatch '/chat/completions$') { $url = $url + '/chat/completions' }
+      $isOpenRouter = ($url -match 'openrouter\.ai')
+      $models = @()
+      if ($Model) { $models = @($Model -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ }) }
+      if ($models.Count -eq 0) { if ($isOpenRouter) { $models = @('openrouter/free') } else { $models = @('') } }
       $msgs = @(@{ role = 'system'; content = $systemPrompt }) + $history
-      $payload = @{ model = $Model; messages = $msgs; temperature = 0.5; max_tokens = 520; stream = $false } | ConvertTo-Json -Depth 8 -Compress
       $headers = @{ 'Content-Type' = 'application/json' }
       if ($ApiKey) { $headers['Authorization'] = "Bearer $ApiKey" }
-      try {
-        $up = Invoke-RestMethod -Uri $url -Method Post -Headers $headers -Body ([Text.Encoding]::UTF8.GetBytes($payload)) -ContentType 'application/json' -TimeoutSec 40
-        $reply = ''
-        if ($up.choices -and $up.choices.Count -gt 0) { $reply = [string]$up.choices[0].message.content }
-        if (-not $reply.Trim()) { Send-Json $res @{ error = 'empty_reply'; reply = '' } 502; continue }
-        Send-Json $res @{ reply = $reply.Trim(); source = 'ai'; model = $Model } 200
-      } catch {
-        Send-Json $res @{ error = 'upstream_failed'; reply = ''; detail = $_.Exception.Message } 502
+      if ($isOpenRouter) {
+        $headers['HTTP-Referer'] = 'https://www.africadreamisa.com'
+        $headers['X-Title'] = 'ADISA AI - Africa Dream International Sports Academy'
       }
+      $sent = $false
+      foreach ($mdl in $models) {
+        $payload = @{ model = $mdl; messages = $msgs; temperature = 0.5; max_tokens = 520; stream = $false } | ConvertTo-Json -Depth 8 -Compress
+        try {
+          $up = Invoke-RestMethod -Uri $url -Method Post -Headers $headers -Body ([Text.Encoding]::UTF8.GetBytes($payload)) -ContentType 'application/json' -TimeoutSec 40
+          $reply = ''
+          if ($up.choices -and $up.choices.Count -gt 0) { $reply = [string]$up.choices[0].message.content }
+          if ($reply.Trim()) {
+            Send-Json $res @{ reply = $reply.Trim(); source = 'ai'; model = $mdl } 200
+            $sent = $true
+            break
+          }
+        } catch {
+          # try the next model in the list
+        }
+      }
+      if (-not $sent) { Send-Json $res @{ error = 'upstream_failed'; reply = '' } 502 }
       continue
     }
 

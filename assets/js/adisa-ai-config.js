@@ -3,6 +3,8 @@
    --------------------------------------------------------------------------
    endpoint : path to the AI proxy (Cloudflare Pages Function -> /api/chat).
               Leave as 'api/chat' for Cloudflare Pages / the local test proxy.
+              The proxy uses OpenRouter by default (env: AI_PROVIDER=openrouter,
+              AI_BASE_URL=https://openrouter.ai/api/v1, AI_API_KEY, AI_MODEL=openrouter/free).
    mode     : 'auto'   -> ask the proxy; if it is unavailable, answer from the
                          built-in ADISA knowledge guide.
               'offline'-> never call the network (built-in guide only).
