@@ -6,24 +6,22 @@
 .adisa-ai { position: fixed; right: 16px; bottom: 90px; z-index: 1296; font-family: var(--font-body); }
 .adisa-ai__launcher { position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 6px 16px 6px 6px; border-radius: 999px; border: 1px solid rgba(255, 190, 0, .5); background: #111A3A; color: #fff; box-shadow: 0 14px 34px rgba(6, 11, 30, .38); cursor: pointer; transition: transform .25s var(--ease), box-shadow .25s var(--ease), opacity .25s, border-color .25s; }
 .adisa-ai__launcher:hover { transform: translateY(-2px); border-color: var(--gold); box-shadow: 0 18px 40px rgba(6, 11, 30, .45); }
-.adisa-ai__launcher-icon { width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--orange), var(--gold)); color: #fff; flex: none; }
-.adisa-ai__launcher-icon .icon { width: 19px; height: 19px; }
+.adisa-ai__launcher-icon { width: 42px; height: 42px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--orange), var(--gold)); color: #fff; flex: none; overflow: hidden; }
+.adisa-ai__launcher-icon .ai-bot { width: 31px; height: 31px; animation: aiBob 3.8s ease-in-out infinite; }
 .adisa-ai__launcher-text { display: flex; flex-direction: column; text-align: left; line-height: 1.15; }
 .adisa-ai__launcher-text strong { font-size: .86rem; font-weight: 800; letter-spacing: .05em; }
 .adisa-ai__launcher-text small { font-size: .64rem; font-weight: 600; color: rgba(255, 255, 255, .68); }
-.adisa-ai__online { width: 8px; height: 8px; border-radius: 50%; background: #22C15E; box-shadow: 0 0 0 2px rgba(34, 193, 94, .25); margin-left: 2px; }
 .adisa-ai.is-open .adisa-ai__launcher { opacity: 0; pointer-events: none; transform: translateY(8px); }
 
 .adisa-ai__panel { position: fixed; right: 16px; bottom: 72px; z-index: 1320; width: min(408px, calc(100vw - 24px)); height: min(640px, calc(100vh - 96px)); display: flex; flex-direction: column; background: #F3F1EC; border-radius: 24px; overflow: hidden; box-shadow: 0 30px 80px rgba(8, 13, 36, .38); border: 1px solid rgba(17, 25, 54, .08); opacity: 0; visibility: hidden; transform: translateY(16px) scale(.98); transform-origin: bottom right; transition: opacity .28s ease, transform .32s var(--ease), visibility .28s; }
 .adisa-ai.is-open .adisa-ai__panel { opacity: 1; visibility: visible; transform: none; }
 
 .adisa-ai__head { display: flex; align-items: center; gap: 10px; padding: 13px 13px 12px 14px; background: linear-gradient(120deg, #111A3A 0%, #1C2A57 100%); color: #fff; flex: none; }
-.adisa-ai__avatar { width: 40px; height: 40px; border-radius: 50%; background: #fff; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; flex: none; }
-.adisa-ai__avatar img { width: 34px; height: 34px; object-fit: contain; display: block; }
+.adisa-ai__avatar { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--orange), var(--gold)); display: inline-flex; align-items: center; justify-content: center; overflow: hidden; flex: none; }
+.adisa-ai__avatar .ai-bot { width: 28px; height: 28px; }
 .adisa-ai__title { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
 .adisa-ai__title strong { font-family: var(--font-display); font-size: 1.12rem; font-weight: 700; letter-spacing: .01em; }
 .adisa-ai__title small { display: inline-flex; align-items: center; gap: 5px; font-size: .64rem; font-weight: 600; color: rgba(255, 255, 255, .7); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.adisa-ai__dot { width: 7px; height: 7px; border-radius: 50%; background: #22C15E; flex: none; }
 .adisa-ai__icon-btn { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .22); background: transparent; color: #fff; display: inline-flex; align-items: center; justify-content: center; flex: none; cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
 .adisa-ai__icon-btn:hover { background: #fff; color: var(--ink); border-color: #fff; }
 .adisa-ai__icon-btn .icon { width: 14px; height: 14px; }
@@ -33,8 +31,8 @@
 .adisa-ai__msg { display: flex; align-items: flex-start; gap: 8px; max-width: 94%; }
 .adisa-ai__msg--user { align-self: flex-end; max-width: 86%; }
 .adisa-ai__msg--assistant { align-self: flex-start; }
-.adisa-ai__msg-avatar { width: 26px; height: 26px; border-radius: 50%; background: var(--orange-soft); color: var(--orange); display: inline-flex; align-items: center; justify-content: center; flex: none; margin-top: 2px; }
-.adisa-ai__msg-avatar .icon { width: 13px; height: 13px; }
+.adisa-ai__msg-avatar { width: 28px; height: 28px; border-radius: 50%; background: var(--ink); display: inline-flex; align-items: center; justify-content: center; flex: none; margin-top: 2px; overflow: hidden; }
+.adisa-ai__msg-avatar .ai-bot { width: 21px; height: 21px; }
 .adisa-ai__bubble { padding: 10px 13px; border-radius: 4px 16px 16px 16px; background: #fff; border: 1px solid rgba(17, 25, 54, .07); box-shadow: 0 4px 12px rgba(11, 18, 48, .05); color: #232B4A; font-size: .875rem; line-height: 1.58; overflow-wrap: anywhere; }
 .adisa-ai__bubble p { margin: 0 0 8px; }
 .adisa-ai__bubble p:last-child { margin-bottom: 0; }
@@ -81,4 +79,29 @@
 @media (prefers-reduced-motion: reduce) {
   .adisa-ai__panel, .adisa-ai__launcher, .adisa-ai__msg--new .adisa-ai__bubble { transition: none !important; animation: none !important; }
   .adisa-ai__typing .adisa-ai__bubble span { animation: none !important; }
+}
+
+/* ---------- Animated AI head (blinks, smiles, bobs) ---------- */
+.ai-bot { width: 100%; height: 100%; display: block; overflow: visible; }
+.ai-bot__head, .ai-bot__ear { fill: var(--bot-head, #fff); }
+.ai-bot__antenna { stroke: var(--bot-head, #fff); stroke-width: 2.4; stroke-linecap: round; fill: none; }
+.ai-bot__bulb { fill: var(--gold, #FFBE00); transform-box: fill-box; transform-origin: center; animation: aiBulb 2.6s ease-in-out infinite; }
+.ai-bot__screen { fill: var(--bot-screen, #111A3A); }
+.ai-bot__eye { fill: var(--bot-eye, #FFD24A); transform-box: fill-box; transform-origin: center; animation: aiBlink 4.6s infinite; }
+.ai-bot__eye--r { animation-delay: .04s; }
+.ai-bot__smile { fill: none; stroke: var(--bot-eye, #FFD24A); stroke-width: 2.2; stroke-linecap: round; transform-box: fill-box; transform-origin: center; animation: aiSmile 4.6s ease-in-out infinite; }
+@keyframes aiBlink { 0%, 90%, 100% { transform: scaleY(1); } 93.5% { transform: scaleY(.1); } 96.5% { transform: scaleY(1); } }
+@keyframes aiSmile { 0%, 80%, 100% { transform: scaleX(1); } 88% { transform: scaleX(1.14); } }
+@keyframes aiBulb { 0%, 100% { opacity: .6; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.14); } }
+@keyframes aiBob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-1.4px) rotate(-2.5deg); } }
+.adisa-ai__launcher:hover .ai-bot__eye { animation-duration: 1.5s; }
+.adisa-ai__launcher:hover .ai-bot { animation-duration: 1.4s; }
+@media (max-width: 720px) {
+  .adisa-ai__launcher-icon { width: 38px; height: 38px; }
+  .adisa-ai__launcher-icon .ai-bot { width: 28px; height: 28px; }
+  .adisa-ai__avatar { width: 38px; height: 38px; }
+  .adisa-ai__avatar .ai-bot { width: 25px; height: 25px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-bot, .ai-bot__eye, .ai-bot__smile, .ai-bot__bulb { animation: none !important; }
 }

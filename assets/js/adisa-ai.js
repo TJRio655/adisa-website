@@ -24,6 +24,7 @@
   if (!openBtn || !panel || !msgBox || !form || !input) return;
 
   const STORE_KEY = 'adisa-ai-chat-v1';
+  const BOT_SVG = '<svg class="ai-bot" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><line class="ai-bot__antenna" x1="24" y1="11.5" x2="24" y2="6.5"/><circle class="ai-bot__bulb" cx="24" cy="4.6" r="2.5"/><rect class="ai-bot__ear" x="3.2" y="21" width="4.6" height="8.6" rx="2.3"/><rect class="ai-bot__ear" x="40.2" y="21" width="4.6" height="8.6" rx="2.3"/><rect class="ai-bot__head" x="7" y="11" width="34" height="28" rx="11"/><rect class="ai-bot__screen" x="12.5" y="16.5" width="23" height="17" rx="7.5"/><circle class="ai-bot__eye ai-bot__eye--l" cx="19.6" cy="23.4" r="2.3"/><circle class="ai-bot__eye ai-bot__eye--r" cx="28.4" cy="23.4" r="2.3"/><path class="ai-bot__smile" d="M19.4 27.9c1.3 1.8 2.9 2.6 4.6 2.6s3.3-.8 4.6-2.6"/></svg>';
   const GREETING = "Hello! I am **ADISA AI**, the official assistant of **Africa Dream International Sports Academy (ADISA)** in Limbe, Cameroon. Ask me anything about our sport programmes, ADISA Farms, training, nutrition, farming tips or general advice.";
   let messages = [];
   let busy = false;
@@ -95,7 +96,7 @@
       const av = doc.createElement('span');
       av.className = 'adisa-ai__msg-avatar';
       av.setAttribute('aria-hidden', 'true');
-      av.innerHTML = '<svg class="icon"><use href="#i-sparkles"></use></svg>';
+      av.innerHTML = BOT_SVG;
       wrap.appendChild(av);
     }
     const body = doc.createElement('div');
@@ -114,7 +115,7 @@
     const t = doc.createElement('div');
     t.className = 'adisa-ai__msg adisa-ai__msg--assistant adisa-ai__typing';
     t.id = 'adisaAiTyping';
-    t.innerHTML = '<span class="adisa-ai__msg-avatar" aria-hidden="true"><svg class="icon"><use href="#i-sparkles"></use></svg></span><div class="adisa-ai__bubble"><span></span><span></span><span></span></div>';
+    t.innerHTML = '<span class="adisa-ai__msg-avatar" aria-hidden="true">' + BOT_SVG + '</span><div class="adisa-ai__bubble"><span></span><span></span><span></span></div>';
     msgBox.appendChild(t);
     scrollBottom();
   }

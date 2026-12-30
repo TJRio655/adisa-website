@@ -567,61 +567,45 @@
   <a class="ask-dock__btn ask-dock__btn--wa" href="https://wa.me/237690110552?text=Hello%20ADISA%2C%20I%27d%20like%20to%20know%20more." target="_blank" rel="noopener" aria-label="Chat with ADISA on WhatsApp" title="WhatsApp ADISA">
     <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
   </a>
-  <button class="ask-dock__ask" id="chatFab" type="button" aria-label="Open the ADISA enquiry desk" aria-expanded="false" aria-controls="chatPanel">
-    <svg class="icon icon--open" aria-hidden="true"><use href="#i-message"></use></svg>
-    <svg class="icon icon--close" aria-hidden="true"><use href="#i-x"></use></svg>
-    <span>Ask us</span>
-  </button>
 </div>
-  <aside class="chat-panel" id="chatPanel" aria-hidden="true" aria-label="ADISA enquiry desk">
-  <div class="chat-panel__head">
-    <div class="chat-panel__avatar" aria-hidden="true"><img src="assets/img/logo.png" alt="" width="40" height="40"></div>
-    <div>
-      <span class="chat-panel__kicker">ADISA Enquiry Desk</span>
-      <strong>How can we help?</strong>
-    </div>
-    <button class="chat-panel__close" id="chatClose" type="button" aria-label="Close enquiry desk">
-      <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
-    </button>
-  </div>
-  <div class="chat-panel__body">
-    <div class="chat-bubble">
-      <p>Hello! Pick a topic below, add a note, <span class="amp">&amp;</span> we’ll prepare it for WhatsApp or email so the right ADISA team can reply.</p>
-    </div>
-    <div class="chat-topics" role="group" aria-label="Choose a topic">
-      <button type="button" class="chat-topic" data-topic="Sport" data-message="Hello ADISA, I'd like to join a sport programme. My name is ">Join as an athlete</button>
-      <button type="button" class="chat-topic" data-topic="Girls in sport" data-message="Hello ADISA, I'd like to know more about Be The Next and girls' sport programmes. ">Be The Next (girls)</button>
-      <button type="button" class="chat-topic" data-topic="ADISA Farms" data-message="Hello ADISA Farms, I'd like to order or learn more about your fresh farm produce. ">Buy ADISA Farms produce</button>
-      <button type="button" class="chat-topic" data-topic="Partnership" data-message="Hello ADISA, I'd like to explore a partnership or sponsorship. ">Partner with ADISA</button>
-      <button type="button" class="chat-topic" data-topic="Visit an RTC" data-message="Hello ADISA, I'd like to visit or find my nearest RTC in Limbe, Buea, Tiko or Douala. ">Visit an RTC</button>
-    </div>
-    <label class="chat-label" for="chatDraft">Your message</label>
-    <textarea id="chatDraft" class="chat-draft" rows="3" maxlength="700" placeholder="Choose a topic or write your message here…"></textarea>
-    <div class="chat-actions">
-      <a class="btn btn--wa btn--sm" id="chatWhatsApp" href="https://wa.me/237690110552" target="_blank" rel="noopener">
-        <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg> WhatsApp
-      </a>
-      <a class="btn btn--outline btn--sm" id="chatEmail" href="mailto:info@africadreamisa.com">
-        <svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg> Email
-      </a>
-    </div>
-    <p class="chat-note"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg> Replies come from the ADISA team during working hours (Mon–Sat, 8:00–18:00).</p>
-  </div>
-</aside>
+  <!-- The floating enquiry desk has been replaced by ADISA AI (see ai.html). -->
   <!-- ADISA AI assistant -->
 <div class="adisa-ai" id="adisaAi" data-state="closed">
   <button class="adisa-ai__launcher" id="adisaAiOpen" type="button" aria-label="Ask ADISA AI" aria-expanded="false" aria-controls="adisaAiPanel">
-    <span class="adisa-ai__launcher-icon" aria-hidden="true"><svg class="icon"><use href="#i-sparkles"></use></svg></span>
+    <span class="adisa-ai__launcher-icon" aria-hidden="true">
+      <svg class="ai-bot" viewBox="0 0 48 48" focusable="false">
+        <line class="ai-bot__antenna" x1="24" y1="11.5" x2="24" y2="6.5"/>
+        <circle class="ai-bot__bulb" cx="24" cy="4.6" r="2.5"/>
+        <rect class="ai-bot__ear" x="3.2" y="21" width="4.6" height="8.6" rx="2.3"/>
+        <rect class="ai-bot__ear" x="40.2" y="21" width="4.6" height="8.6" rx="2.3"/>
+        <rect class="ai-bot__head" x="7" y="11" width="34" height="28" rx="11"/>
+        <rect class="ai-bot__screen" x="12.5" y="16.5" width="23" height="17" rx="7.5"/>
+        <circle class="ai-bot__eye ai-bot__eye--l" cx="19.6" cy="23.4" r="2.3"/>
+        <circle class="ai-bot__eye ai-bot__eye--r" cx="28.4" cy="23.4" r="2.3"/>
+        <path class="ai-bot__smile" d="M19.4 27.9c1.3 1.8 2.9 2.6 4.6 2.6s3.3-.8 4.6-2.6"/>
+      </svg>
+    </span>
     <span class="adisa-ai__launcher-text"><strong>ADISA AI</strong><small>Ask me anything</small></span>
-    <span class="adisa-ai__online" aria-hidden="true"></span>
   </button>
 
   <section class="adisa-ai__panel" id="adisaAiPanel" role="dialog" aria-modal="false" aria-labelledby="adisaAiTitle" aria-hidden="true">
     <header class="adisa-ai__head">
-      <span class="adisa-ai__avatar" aria-hidden="true"><img src="assets/img/logo.png" alt="" width="40" height="40"></span>
+      <span class="adisa-ai__avatar" aria-hidden="true">
+        <svg class="ai-bot" viewBox="0 0 48 48" focusable="false">
+          <line class="ai-bot__antenna" x1="24" y1="11.5" x2="24" y2="6.5"/>
+          <circle class="ai-bot__bulb" cx="24" cy="4.6" r="2.5"/>
+          <rect class="ai-bot__ear" x="3.2" y="21" width="4.6" height="8.6" rx="2.3"/>
+          <rect class="ai-bot__ear" x="40.2" y="21" width="4.6" height="8.6" rx="2.3"/>
+          <rect class="ai-bot__head" x="7" y="11" width="34" height="28" rx="11"/>
+          <rect class="ai-bot__screen" x="12.5" y="16.5" width="23" height="17" rx="7.5"/>
+          <circle class="ai-bot__eye ai-bot__eye--l" cx="19.6" cy="23.4" r="2.3"/>
+          <circle class="ai-bot__eye ai-bot__eye--r" cx="28.4" cy="23.4" r="2.3"/>
+          <path class="ai-bot__smile" d="M19.4 27.9c1.3 1.8 2.9 2.6 4.6 2.6s3.3-.8 4.6-2.6"/>
+        </svg>
+      </span>
       <div class="adisa-ai__title">
         <strong id="adisaAiTitle">ADISA AI</strong>
-        <small><span class="adisa-ai__dot" aria-hidden="true"></span> Official ADISA assistant &middot; Sport, farms <span class="amp">&amp;</span> tips</small>
+        <small>Official ADISA assistant &middot; Sport, farms <span class="amp">&amp;</span> tips</small>
       </div>
       <button class="adisa-ai__icon-btn" id="adisaAiClear" type="button" aria-label="Start a new chat" title="New chat">
         <svg class="icon" aria-hidden="true"><use href="#i-recycle"></use></svg>
