@@ -63,8 +63,6 @@ const CORS = {
 const ALLOWED_ORIGINS = [
   /^https?:\/\/adisa-website\.pages\.dev$/i,
   /^https?:\/\/[a-z0-9-]+\.adisa-website\.pages\.dev$/i,
-  /^https?:\/\/adisa-preview\.pages\.dev$/i,
-  /^https?:\/\/[a-z0-9-]+\.adisa-preview\.pages\.dev$/i,
   /^https?:\/\/(www\.)?africadreamisa\.com$/i,
   /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i
 ];
